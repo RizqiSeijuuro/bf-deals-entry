@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Verity Deals — Black Friday 2026, verified</title>
+<meta name="description" content="12 real, sourced Black Friday 2026 deals, each checked against its usual price and given an honest verdict." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="wordmark" href="#top" aria-label="Verity Deals, home">
+        <svg class="wordmark__mark" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="3" />
+          <path d="M14 25 L21 32 L35 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="wordmark__text">Verity<span class="wordmark__accent">Deals</span></span>
+      </a>
+      <p class="site-header__tagline">Every price checked against what it usually costs. No invented deals, no hype.</p>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wrap intro">
+      <h1>Black Friday 2026: 12 deals, verified</h1>
+      <p>
+        Each card below names its store, its source and the date it was checked (<strong>Nov 28, 2026</strong>), and an
+        honest verdict on whether the discount is actually good — a new low, a strong price, or just routine. Nothing
+        here is invented or estimated.
+      </p>
+    </section>
+
+    <section class="wrap controls" aria-label="Search and filters">
+      <div class="controls__search">
+        <label class="visually-hidden" for="search-input">Search deals by product or store</label>
+        <input id="search-input" type="search" placeholder="Search by product or store… (e.g. “MacBook”, “Best Buy”)" autocomplete="off" />
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-group">
+          <span class="filter-group__label">Category</span>
+          <div class="button-group" id="category-filters">
+            <button type="button" data-value="all" class="is-active">All</button>
+            <button type="button" data-value="Audio">Audio</button>
+            <button type="button" data-value="Tech Accessories">Tech Accessories</button>
+            <button type="button" data-value="Storage">Storage</button>
+            <button type="button" data-value="TVs">TVs</button>
+            <button type="button" data-value="Gaming">Gaming</button>
+            <button type="button" data-value="Phones">Phones</button>
+            <button type="button" data-value="Monitors">Monitors</button>
+            <button type="button" data-value="Laptops">Laptops</button>
+            <button type="button" data-value="Home">Home</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-group__label">Store</span>
+          <div class="button-group" id="store-filters">
+            <button type="button" data-value="all" class="is-active">All</button>
+            <button type="button" data-value="Amazon">Amazon</button>
+            <button type="button" data-value="Best Buy">Best Buy</button>
+            <button type="button" data-value="Walmart">Walmart</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-group__label">Discount</span>
+          <div class="button-group" id="tier-filters"></div>
+        </div>
+
+        <button type="button" id="clear-filters" class="clear-button">Clear filters</button>
+      </div>
+
+      <p id="result-count" class="result-count" role="status"></p>
+    </section>
+
+    <section class="wrap">
+      <div id="deal-grid" class="deal-grid"></div>
+      <p id="empty-state" class="empty-state" hidden>No deals match those filters. Try clearing one.</p>
+      <noscript>
+        <p class="empty-state">This page needs JavaScript enabled to show and filter the deal list.</p>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <strong>Methodology:</strong> every sale price, usual price, discount, verdict, source and checked date on this
+        page was supplied as already-researched, sourced data (9to5toys.com's Black Friday Hub, NBC Select, and
+        PCGuide) — this site presents it, it does not generate or guess it. Discount percentages are computed directly
+        from the two prices shown. All 12 deals were checked 2026-11-28.
+      </p>
+      <p class="site-footer__fine">Verity Deals is an independent deal round-up and is not affiliated with Amazon, Best Buy, Walmart, Apple, Samsung, LG, Sony, Nintendo, Logitech or Energizer.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

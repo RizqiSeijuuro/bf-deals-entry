@@ -1,0 +1,412 @@
+/* app/style.css
+   Verity Deals — original visual identity: deep indigo/violet base, a mint-teal accent for structure and links,
+   amber for the discount badge, and a small set of verdict colors (new-low / strong / routine / inflated) that
+   carry meaning, not just decoration. System fonts only (no network font loading is allowed or needed). */
+
+:root {
+  --bg: #0f0b1e;
+  --bg-elevated: #171233;
+  --card-bg: #1b1540;
+  --card-border: #2f2566;
+  --text: #f3f0ff;
+  --text-dim: #b6aed6;
+  --text-faint: #8d84b3;
+  --accent: #32e0c4;
+  --accent-ink: #06201b;
+  --badge-discount: #f5a623;
+  --badge-discount-ink: #241400;
+  --tier-new-low: #35d08c;
+  --tier-strong: #5aa7ff;
+  --tier-routine: #c9b8ff;
+  --tier-inflated: #ff6b81;
+  --radius: 14px;
+  --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+  font-size: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at 15% -10%, #241a55 0%, var(--bg) 55%) fixed;
+  color: var(--text);
+  font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.site-header {
+  border-bottom: 1px solid var(--card-border);
+  background: linear-gradient(180deg, rgba(50, 224, 196, 0.08), transparent 70%);
+  padding: 1.5rem 0;
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.wordmark__mark {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.wordmark__text {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.wordmark__accent {
+  color: var(--accent);
+}
+
+.site-header__tagline {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  max-width: 32rem;
+}
+
+/* ---------------------------------------------------------------- intro */
+
+.intro {
+  padding: 2.25rem 0 1rem;
+}
+
+.intro h1 {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  margin: 0 0 0.6rem;
+  letter-spacing: -0.01em;
+}
+
+.intro p {
+  color: var(--text-dim);
+  max-width: 48rem;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- controls */
+
+.controls {
+  padding: 1.25rem 0;
+}
+
+.controls__search input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--card-border);
+  background: var(--bg-elevated);
+  color: var(--text);
+}
+
+.controls__search input::placeholder {
+  color: var(--text-faint);
+}
+
+.controls__search input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: flex-end;
+  margin-top: 1.1rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.filter-group__label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.button-group button {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--bg-elevated);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.button-group button:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.button-group button.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.clear-button {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  align-self: flex-end;
+}
+
+.clear-button:hover {
+  color: var(--tier-inflated);
+  border-color: var(--tier-inflated);
+}
+
+.result-count {
+  margin: 1rem 0 0;
+  color: var(--text-faint);
+  font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------- grid & cards */
+
+.deal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.1rem;
+  padding: 1rem 0 3rem;
+}
+
+.empty-state {
+  color: var(--text-dim);
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+
+.deal-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  box-shadow: var(--shadow);
+}
+
+.deal-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.store-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-dim);
+}
+
+.discount-badge {
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+  background: var(--badge-discount);
+  color: var(--badge-discount-ink);
+}
+
+.deal-card__name {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.deal-card__category {
+  margin: -0.3rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.deal-card__prices {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.price-sale {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.price-usual {
+  font-size: 0.95rem;
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+.verdict {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.verdict__badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+.verdict--new-low .verdict__badge {
+  background: rgba(53, 208, 140, 0.18);
+  color: var(--tier-new-low);
+}
+
+.verdict--strong .verdict__badge {
+  background: rgba(90, 167, 255, 0.18);
+  color: var(--tier-strong);
+}
+
+.verdict--routine .verdict__badge {
+  background: rgba(201, 184, 255, 0.18);
+  color: var(--tier-routine);
+}
+
+.verdict--inflated .verdict__badge {
+  background: rgba(255, 107, 129, 0.18);
+  color: var(--tier-inflated);
+}
+
+.deal-card__meta {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
+.deal-card__link {
+  margin-top: 0.3rem;
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.deal-card__link:hover {
+  border-bottom-color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- footer */
+
+.site-footer {
+  border-top: 1px solid var(--card-border);
+  padding: 1.75rem 0 2.5rem;
+  color: var(--text-faint);
+  font-size: 0.85rem;
+}
+
+.site-footer p {
+  max-width: 60rem;
+  margin: 0 0 0.6rem;
+}
+
+.site-footer__fine {
+  font-size: 0.78rem;
+}
+
+/* ---------------------------------------------------------------- responsive: collapse to one column on phones */
+
+@media (max-width: 480px) {
+  .wrap {
+    padding: 0 1rem;
+  }
+
+  .site-header__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .deal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .clear-button {
+    align-self: flex-start;
+  }
+
+  .deal-card__prices {
+    flex-wrap: wrap;
+  }
+}
