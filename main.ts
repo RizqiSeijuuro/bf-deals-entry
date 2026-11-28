@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
+// Falls back to /output to match the starter kit's documented default when the scorer runs this without the env var set.
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 /** Copies a directory from this repo into the output dir, creating an empty destination if the source is absent
